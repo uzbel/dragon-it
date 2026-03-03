@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DRAGON IT • Explore</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="./fonts/all.min.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand brand--link" href="index.html" title="Back to feed">
+        <img src="./header.png" class="brand__logo" alt="logo">
+        <div class="brand__name">DRAGON IT</div>
+      </a>
+
+      <div class="searchWrap">
+        <input class="search" id="exploreSearch" type="text" placeholder="Explore: search user, place, text..." />
+        <button class="searchClear" id="exploreClear" type="button" title="Clear">✕</button>
+      </div>
+
+      <nav class="actions">
+        <a class="iconBtn" href="index.html" title="Home"><i class="fas fa-home-alt"></i></a>
+        <a class="iconBtn isActive" href="explore.html" title="Explore"><i class="far fa-chart-line"></i></a>
+        <button class="iconBtn" id="logoutBtn" title="Logout"><i class="fas fa-sign-out-alt"></i></button>
+        <div class="avatarSm" id="userAvatar">U</div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="layout layout--explore">
+    <section class="feed">
+      <div class="card exploreHead">
+        <div class="exploreTitle">Explore • Trend</div>
+        <div class="muted">Postlar likes bo‘yicha trend. Follow ham shu yerda ✅</div>
+      </div>
+
+      <div id="explorePosts"></div>
+
+      <div class="card emptyCard" id="exploreEmpty" style="display:none;">
+        <div class="emptyTitle">Nothing found</div>
+        <div class="muted">Searchni tozalab ko‘r.</div>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="card sideCard">
+        <div class="sideTitle">Quick</div>
+        <div class="muted">User bos → profile. Follow bos → saqlanadi ✅</div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- LOGIN CHECK -->
+  <script>
+    if (!localStorage.getItem("dragon_session_v1")) {
+      window.location.href = "auth.html";
+    }
+  </script>
+
+  <script src="explore.js"></script>
+</body>
+</html>

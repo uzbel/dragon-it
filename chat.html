@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DRAGON IT • Chat</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="./">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand brand--link" href="index.html">
+      <img src="./header.png" class="brand__logo" alt="logo">
+      <div class="brand__name">DRAGON IT</div>
+    </a>
+
+    <div class="searchWrap">
+      <input class="search" id="chatSearch" placeholder="Search chats..." />
+      <button class="searchClear" id="chatClear" type="button">✕</button>
+    </div>
+
+    <nav class="actions">
+      <a class="iconBtn" href="index.html" title="Home"><i class="fas fa-home-alt"></i></a>
+      <a class="iconBtn" href="explore.html" title="Explore"><i class="far fa-chart-line"></i></a>
+      <a class="iconBtn" href="likes.html" title="Likes"><i class="fas fa-thumbs-up"></i></a>
+      <a class="iconBtn isActive" href="chat.html" title="Chat"><i class="far fa-comment-alt"></i></a>
+      <button class="iconBtn" id="logoutBtn" title="Logout"><i class="fas fa-sign-out-alt"></i></button>
+      <div class="avatarSm" id="userAvatar">U</div>
+    </nav>
+  </div>
+</header>
+
+<main class="layout chatLayout">
+  <!-- left -->
+  <aside class="card chatList">
+    <div class="chatList__head">
+      <div class="sideTitle">Chats</div>
+      <button class="iconBtn chatNew" id="newChatBtn" title="New chat">＋</button>
+    </div>
+    <div id="chatUsers"></div>
+  </aside>
+
+  <!-- right -->
+  <section class="card chatBox">
+    <div class="chatBox__head">
+      <div class="chatPeer">
+        <div class="avatarSm" id="peerAvatar">?</div>
+        <div>
+          <div class="post__name" id="peerName">Select chat</div>
+          <div class="muted small" id="peerSub">DRAGON IT</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chatMsgs" id="chatMsgs">
+      <div class="muted" style="padding:16px;">Chatni tanla yoki + bosib boshlang.</div>
+    </div>
+
+    <form class="chatForm" id="chatForm">
+      <input class="chatInput" id="chatInput" placeholder="Write message..." autocomplete="off" />
+      <button class="chatSend" type="submit">Send</button>
+    </form>
+  </section>
+</main>
+
+<script>
+  if (!localStorage.getItem("dragon_session_v1")) window.location.href = "auth.html";
+</script>
+<script src="chat.js"></script>
+</body>
+</html>

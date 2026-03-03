@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DRAGON IT • Likes</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="./fonts/all.min.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand brand--link" href="index.html">
+      <img src="./header.png" class="brand__logo" alt="logo">
+      <div class="brand__name">DRAGON IT</div>
+    </a>
+
+    <div class="searchWrap">
+      <input class="search" id="likesSearch" placeholder="Search liked posts..." />
+      <button class="searchClear" id="likesClear" type="button">✕</button>
+    </div>
+
+    <nav class="actions">
+      <a class="iconBtn" href="index.html" title="Home"><i class="fas fa-home-alt"></i></a>
+      <a class="iconBtn" href="explore.html" title="Explore"><i class="far fa-chart-line"></i></a>
+      <a class="iconBtn isActive" href="likes.html" title="Likes"><i class="fas fa-thumbs-up"></i></a>
+      <a class="iconBtn" href="chat.html" title="Chat"><i class="far fa-comment-alt"></i></a>
+      <button class="iconBtn" id="logoutBtn" title="Logout"><i class="fas fa-sign-out-alt"></i></button>
+      <div class="avatarSm" id="userAvatar">U</div>
+    </nav>
+  </div>
+</header>
+
+<main class="layout layout--explore">
+  <section class="feed">
+    <div class="card exploreHead">
+      <div class="exploreTitle">Likes</div>
+      <div class="muted">Bu sahifada faqat “liked” postlar chiqadi ✅</div>
+    </div>
+
+    <div id="likesPosts"></div>
+
+    <div class="card emptyCard" id="likesEmpty" style="display:none;">
+      <div class="emptyTitle">No liked posts</div>
+      <div class="muted">Feed’da ❤️ bosib like qiling.</div>
+    </div>
+  </section>
+
+  <aside class="sidebar">
+    <div class="card sideCard">
+      <div class="sideTitle">Tip</div>
+      <div class="muted">Like bosgan postlar shu yerga keladi.</div>
+    </div>
+  </aside>
+</main>
+
+<script>
+  if (!localStorage.getItem("dragon_session_v1")) window.location.href = "auth.html";
+</script>
+<script src="likes.js"></script>
+</body>
+</html>

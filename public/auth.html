@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DRAGON IT • Auth</title>
+  <link rel="stylesheet" href="auth.css" />
+</head>
+<body>
+  <div class="auth">
+    <div class="card">
+      <div class="brand">
+        <img src="logo.png" class="brand__logo" alt="logo">
+        <div class="brand__name">DRAGON IT</div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab tab--active" id="tabLogin">Login</button>
+        <button class="tab" id="tabRegister">Register</button>
+      </div>
+
+      <!-- LOGIN -->
+      <form class="form" id="loginForm">
+        <input class="inp" id="loginUser" placeholder="Username" required />
+        <input class="inp" id="loginPass" type="password" placeholder="Password" required />
+        <button class="btn" type="submit">Login</button>
+        <div class="msg" id="loginMsg"></div>
+      </form>
+
+      <!-- REGISTER -->
+      <form class="form hidden" id="registerForm">
+        <input class="inp" id="regUser" placeholder="Username" required />
+        <input class="inp" id="regPass" type="password" placeholder="Password" required />
+        <input class="inp" id="regPass2" type="password" placeholder="Repeat password" required />
+        <button class="btn" type="submit">Create account</button>
+        <div class="msg" id="regMsg"></div>
+      </form>
+
+      <div class="foot muted">
+        Demo login (localStorage). Real app uchun backend kerak bo‘ladi.
+      </div>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+</body>
+</html>

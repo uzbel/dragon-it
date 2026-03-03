@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frontend darslik — DRAGON IT</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="./frotend.css" />
+  <link rel="stylesheet" href="./fonts/all.min.css">
+</head>
+<body>
+
+  <!-- HEADER (xuddi index dagidek) -->
+  <header class="topbar">
+    <div class="topbar__inner">
+      <div class="brand">
+        <img src="./header.png" class="brand__logo" alt="logo">
+        <div class="brand__name">DRAGON IT</div>
+      </div>
+
+      <div class="searchWrap">
+        <input class="search" id="lessonSearch" type="text" placeholder="Dars qidirish..." />
+      </div>
+
+      <nav class="actions">
+        <button class="iconBtn" id="openHome" title="Home"><i class="fas fa-home-alt"></i></button>
+        <button class="iconBtn" id="openExplore" title="Explore"><i class="far fa-chart-line"></i></button>
+        <button class="iconBtn" id="openChat" title="Chat"><i class="far fa-comment-alt"></i></button>
+        <button class="iconBtn" id="openLikes" title="Likes"><i class="fas fa-thumbs-up"></i></button>
+        <button class="iconBtn" id="logoutBtn" title="Logout"><i class="fas fa-sign-out-alt"></i></button>
+        <div class="avatarSm" id="userAvatar">U</div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="layout layout--one">
+    <section class="courseHead card">
+      <div class="courseHead__left">
+        <div class="courseBadge">Frontend</div>
+        <h1 class="courseTitle">Frontend darsliklar</h1>
+        <p class="muted courseSub">
+          HTML • CSS • JavaScript — bosqichma-bosqich.
+        </p>
+      </div>
+
+      <div class="courseHead__right">
+        <button class="btnPrimary" id="startBtn">Boshlash</button>
+      </div>
+    </section>
+
+    <section class="lessonsGrid" id="lessonsGrid">
+      <!-- JS shu yerga darslarni chiqaradi -->
+    </section>
+  </main>
+
+  <!-- LOGIN CHECK -->
+  <script>
+    const SESSION_KEY = "dragon_session_v1";
+    if (!localStorage.getItem(SESSION_KEY)) window.location.href = "auth.html";
+  </script>
+
+  <script src="./frotend.js"></script>
+</body>
+</html>
